@@ -112,3 +112,6 @@ font-family:"impact_label";
 font-weight: lighter;
 font-size: 16x;
 }
+html {
+    scroll-behavior: smooth;
+}
