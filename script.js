@@ -198,3 +198,267 @@ window.addEventListener("scroll", () => {
     hero.style.filter =
         `blur(${scroll / 250}px)`;
 });
+/* ========================= */
+/* PROJECT CAROUSEL */
+/* ========================= */
+
+const projects = [
+
+    {
+        image: "EINDWERK_COLLAGE_1.png",
+        title: "Mr.Fox",
+        description: "Hier komt een kortMr.Fox was mijn eindwerk van het middelbaar we werden hier uitgedaagt om de volledige huistijl van een buisnes uit te werken, ik had een speelgoed winkel gekregen en dit is hoe Mr.Fox is ontstaan"
+    },
+
+    {
+        image: "STAGE__BILZEN_1.png",
+        title: "Voorstel voor stad Bilzen-Hoeselt",
+        description: "Tijdens mijn mini stage in het middelbaar heb ik het geluk gehad dat ik het mocht meedoen aan de wedstrijd om het grafisch contract van de gemeente Bilzen-Hoeselt te verkrijgen. de opracht was zeer interresant aangezien ik zelf van deze gemeente ben "
+    },
+
+    {
+        image: "STICKER_1.png",
+        title: "Eigen stickers",
+        description: "ik heb zelf met de hand getekende stickers gemaakt om mijn passie voor auto's uittedrukken"
+    }
+
+];
+
+
+/* ELEMENTEN */
+
+const projectImage = document.getElementById("projectImage");
+
+const projectTitle = document.getElementById("projectTitle");
+
+const projectDescription = document.getElementById("projectDescription");
+
+const projectInfo = document.querySelector(".project-info");
+
+const nextButton = document.querySelector(".next");
+
+const prevButton = document.querySelector(".prev");
+
+const currentNumber = document.getElementById("currentNumber");
+
+const totalNumber = document.getElementById("totalNumber");
+
+
+/* VARIABELEN */
+
+let currentProject = 0;
+
+let isAnimating = false;
+
+const animationDuration = 600;
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+
+/* TOTAAL AANTAL PROJECTEN */
+
+totalNumber.textContent =
+    String(projects.length).padStart(2, "0");
+// EERSTE PROJECT AUTOMATISCH LADEN
+
+projectImage.src = projects[0].image;
+projectImage.alt = projects[0].title;
+
+projectTitle.textContent = projects[0].title;
+projectDescription.textContent = projects[0].description;
+
+currentNumber.textContent = "01";
+/* ========================= */
+/* PROJECT WISSELEN */
+/* ========================= */
+
+function changeProject(direction) {
+
+    if (isAnimating) return;
+
+    isAnimating = true;
+
+    const duration = reducedMotion.matches
+        ? 0
+        : animationDuration;
+
+    const outgoingClass = direction === 1
+        ? "slide-out-left"
+        : "slide-out-right";
+
+    const incomingClass = direction === 1
+        ? "slide-in-right"
+        : "slide-in-left";
+
+
+    /* STAP 1: OUDE PROJECT VERDWIJNT */
+
+    projectImage.classList.add(outgoingClass);
+
+    projectInfo.classList.add("fade-out");
+
+
+    setTimeout(() => {
+
+        /* STAP 2: PROJECT WIJZIGEN */
+
+        currentProject =
+            (currentProject + direction + projects.length)
+            % projects.length;
+
+        const project = projects[currentProject];
+
+        projectImage.src = project.image;
+        projectImage.alt = project.title;
+
+        projectTitle.textContent = project.title;
+
+        projectDescription.textContent =
+            project.description;
+
+        currentNumber.textContent =
+            String(currentProject + 1).padStart(2, "0");
+
+
+        /* STAP 3: NIEUWE STARTPOSITIE */
+
+        projectImage.style.transition = "none";
+        projectInfo.style.transition = "none";
+
+        projectImage.classList.remove(outgoingClass);
+        projectImage.classList.add(incomingClass);
+
+        projectInfo.classList.remove("fade-out");
+        projectInfo.classList.add("fade-in");
+
+
+        /* STAP 4: NIEUW PROJECT KOMT BINNEN */
+
+        requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+                projectImage.style.transition = "";
+                projectInfo.style.transition = "";
+
+                projectImage.classList.remove(incomingClass);
+                projectInfo.classList.remove("fade-in");
+
+                setTimeout(() => {
+                    isAnimating = false;
+                }, duration);
+
+            });
+
+        });
+
+    }, duration);
+
+}
+
+
+/* ========================= */
+/* BUTTON EVENTS */
+/* ========================= */
+
+nextButton.addEventListener("click", () => {
+    changeProject(1);
+});
+
+prevButton.addEventListener("click", () => {
+    changeProject(-1);
+});
+
+
+/* ========================= */
+/* KEYBOARD NAVIGATION */
+/* ========================= */
+
+document.addEventListener("keydown", (e) => {
+
+    if (e.key === "ArrowRight") {
+        changeProject(1);
+    }
+
+    if (e.key === "ArrowLeft") {
+        changeProject(-1);
+    }
+
+});
+/* ========================= */
+/* HEADER SCROLL ANIMATION */
+/* ========================= */
+
+const header = document.querySelector("header");
+const main = document.querySelector("main");
+const hoverZone = document.querySelector(".header-hover-zone");
+
+let isHoveringHeader = false;
+
+function updateHeader() {
+
+    const mainTop = main.getBoundingClientRect().top;
+
+    const headerBottom = header.getBoundingClientRect().bottom;
+
+    if (mainTop <= headerBottom) {
+
+        if (!isHoveringHeader) {
+            header.classList.add("header-hidden");
+            header.classList.remove("header-visible");
+        }
+
+    } else {
+
+        header.classList.remove("header-hidden");
+        header.classList.add("header-visible");
+
+    }
+}
+
+/* MUIS KOMT OP HEADER */
+
+hoverZone.addEventListener("mouseenter", () => {
+
+    isHoveringHeader = true;
+
+    header.classList.remove("header-hidden");
+    header.classList.add("header-visible");
+
+});
+
+/* MUIS VERLAAT HEADERZONE */
+
+hoverZone.addEventListener("mouseleave", () => {
+
+    isHoveringHeader = false;
+
+    updateHeader();
+
+});
+
+/* SCROLL DETECTEREN */
+
+window.addEventListener("scroll", updateHeader);
+
+/* BEGINSTATUS */
+
+updateHeader();
+header.addEventListener("mouseenter", () => {
+
+    isHoveringHeader = true;
+
+    header.classList.remove("header-hidden");
+    header.classList.add("header-visible");
+
+});
+
+header.addEventListener("mouseleave", () => {
+
+    isHoveringHeader = false;
+
+    updateHeader();
+
+});

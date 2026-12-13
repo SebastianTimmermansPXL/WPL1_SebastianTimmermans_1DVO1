@@ -22,8 +22,10 @@
 
     </div>
 
+    <div class="header-hover-zone"></div>
+
     <header>
-        <a href="home.html">home</a>
+        <a href="home.html">Sebastian Timmermans</a>
         <a href="#projects">Projects</a>
         <a href="werkbezoek.html">Bezoek werkplaats</a>
     </header>
@@ -32,13 +34,49 @@
 
         <section class="content">
 
-            <h1>Projects</h1>
+            <h1>MIJN PROJECTEN</h1>
 
-            <p>
-                Hier komt jouw inhoud.
-            </p>
+            <div class="carousel">
 
-            <div style="height:3000px;"></div>
+                <button class="prev" type="button" aria-label="Vorig project">
+                    &#10094;
+                </button>
+
+                <div class="carousel-content">
+
+                    <div class="project-image-container">
+
+                        <img id="projectImage" src="EINDWERK_COLLAGE_1.png" alt="Project 1">
+
+                    </div>
+
+                    <div class="project-info">
+
+                        <h2 id="projectTitle">
+                            MR.fox
+                        </h2>
+
+                        <p id="projectDescription">
+                            Mr.Fox was mijn eindwerk van het middelbaar we werden hier uitgedaagt om de volledige
+                            huistijl van een buisnes uit te werken, ik had een speelgoed winkel gekregen en dit is hoe
+                            Mr.Fox is ontstaan
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button class="next" type="button" aria-label="Volgend project">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="carousel-indicator">
+                <span id="currentNumber">01</span>
+                <span class="indicator-line"></span>
+                <span id="totalNumber">03</span>
+            </div>
 
         </section>
 
