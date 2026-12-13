@@ -101,8 +101,7 @@ main {
     background:rgba(182, 136, 136, 0.627);
 
     min-height: 300vh;
-
-    padding: 150px 80px;
+    padding: 0px 0px;
 }
 
 .content h1 {
@@ -126,7 +125,7 @@ html {
 .content {
     min-height: 100vh;
 
-    padding: 120px 50px;
+    padding: 0px 50px;
 
     display: flex;
     flex-direction: column;
@@ -287,11 +286,11 @@ html {
 
     flex-shrink: 0;
 
-    border: 1px solid rgba(182, 136, 136, 0.6);
+    border: 0px solid rgba(182, 136, 136, 0.6);
     border-radius: 50%;
 
     background: transparent;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgb(255, 255, 255);
 
     font-size: 25px;
     cursor: pointer;
