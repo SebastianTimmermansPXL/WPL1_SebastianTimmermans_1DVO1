@@ -58,9 +58,9 @@ header {
 
     height: 100px;
 
-    background-color: rgba(182, 136, 136, 0.627);
+    background-color: rgb(0, 0, 0);
 
-    border-radius: 50px;
+    border-radius: 0px;
 
     display: flex;
     justify-content: space-evenly;
@@ -85,7 +85,7 @@ header a {
 }
 
 header a:hover {
-    color: rgba(99, 74, 74, .85);
+    color: rgba(197, 183, 120, 0.85);
 }
 
 /* CONTENT */
@@ -98,10 +98,10 @@ main {
 }
 
 .content {
-    background:rgba(182, 136, 136, 0.627);
-
+    background-image: url(bart-wesolek-yBAp_IVJTy0-unsplash.jpg);
     min-height: 300vh;
     padding: 0px 0px;
+    background-size: cover;
 }
 
 .content h1 {
@@ -141,7 +141,7 @@ html {
 
     margin-bottom: 70px;
     text-align: center;
-    color: white;
+    color: rgb(0, 0, 0);
 }
 
 
@@ -264,14 +264,14 @@ html {
     font-size: 38px;
 
     margin-bottom: 15px;
-    color: #ffffff;
+    color: #000000;
 }
 
 .project-info p {
     font-size: 18px;
     line-height: 1.7;
 
-    color: #ffffff;
+    color: #000000;
 }
 
 
@@ -286,11 +286,11 @@ html {
 
     flex-shrink: 0;
 
-    border: 0px solid rgba(182, 136, 136, 0.6);
+    border: 0px solid rgb(0, 0, 0);
     border-radius: 50%;
 
     background: transparent;
-    color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
 
     font-size: 25px;
     cursor: pointer;
@@ -307,7 +307,7 @@ html {
 
 .prev:hover,
 .next:hover {
-    background-color: rgba(182, 136, 136, 0.842);
+    background-color: rgba(0, 0, 0, 0.842);
     color: rgb(255, 255, 255);
 
     transform: scale(1.1);
@@ -315,7 +315,7 @@ html {
 
 .prev:focus-visible,
 .next:focus-visible {
-    outline: 3px solid #ffffff;
+    outline: 3px solid #000000;
     outline-offset: 4px;
 }
 
@@ -333,14 +333,14 @@ html {
 
     font-family: "impact_label";
     font-size: 22px;
-    color: white;
+    color: rgb(0, 0, 0);
 }
 
 .indicator-line {
     width: 80px;
     height: 2px;
 
-    background-color: rgb(146, 98, 98);
+    background-color: rgb(0, 0, 0);
 }
 
 
