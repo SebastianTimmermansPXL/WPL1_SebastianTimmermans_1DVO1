@@ -1,4 +1,17 @@
-# WPL1_SebastianTimmermans_1DVO1
-bronnen:
--Copilot: hulp CSS/HTML
--copilot: Blob effect home page
+# WPL1 - Portfolio Sebastian Timmermans
+
+## Projectstructuur
+
+- `index.html` - hoofdpagina
+- `pages/` - inhoudelijke subpagina's
+- `css/` - stijlen per pagina
+- `js/` - interactieve JavaScript
+- `assets/images/` - foto's en projectafbeeldingen
+- `assets/fonts/` - webfonts
+- `assets/fonts/impact_label.zip` - bronarchief van het gebruikte lettertype
+
+## Pagina's
+
+- Home: `index.html`
+- Over mij: `pages/overmij.html`
+- Ervaring: `pages/werkbezoek.html`

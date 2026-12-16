@@ -4,7 +4,7 @@
 
 @font-face {
     font-family: "impact_label";
-    src: url("impact_label/Impact Label Reversed.ttf") format("truetype");
+    src: url("../assets/fonts/impact-label/Impact Label Reversed.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
 }
@@ -22,7 +22,7 @@ body {
 }
 
 body {
-    background-image: url("NEW_BACKDROP_OVERLAY.jpg");
+    background-image: url("../assets/images/NEW_BACKDROP_OVERLAY.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -161,7 +161,7 @@ main {
     object-position: bottom left;
 
     /* Tekst volgt de contour */
-    shape-outside: url("SELF_IMAGE_1.png");
+    shape-outside: url("../assets/images/SELF_IMAGE_1.png");
 
     /* Transparantie herkennen */
     shape-image-threshold: 0.1;

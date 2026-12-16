@@ -1,6 +1,6 @@
 @font-face {
     font-family: "impact_label";
-    src: url("impact_label/Impact Label Reversed.ttf") format("truetype");
+    src: url("../assets/fonts/impact-label/Impact Label Reversed.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
 }
@@ -23,7 +23,7 @@ body {
             rgba(255, 254, 236, 0.774),
             rgba(255, 254, 236, 0.774)
         ),
-        url("NEW_BACKDROP_OVERLAY.jpg");
+        url("../assets/images/NEW_BACKDROP_OVERLAY.jpg");
 
     background-size: cover;
     background-position: center;

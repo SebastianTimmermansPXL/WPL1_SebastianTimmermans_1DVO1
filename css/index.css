@@ -1,6 +1,6 @@
 @font-face {
     font-family: impact_label;
-    src: url("impact_label/Impact Label Reversed.ttf");
+    src: url("../assets/fonts/impact-label/Impact Label Reversed.ttf");
 }
 
 * {
@@ -98,7 +98,7 @@ main {
 }
 
 .content {
-    background-image: url(bart-wesolek-yBAp_IVJTy0-unsplash.jpg);
+    background-image: url("../assets/images/bart-wesolek-yBAp_IVJTy0-unsplash.jpg");
     min-height: 300vh;
     padding: 0px 0px;
     background-size: cover;
